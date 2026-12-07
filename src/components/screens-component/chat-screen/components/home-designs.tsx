@@ -158,6 +158,11 @@ function QuestionRail({ questions, onAsk }: { questions: string[]; onAsk: AskFn 
 		const el = ref.current;
 		const card = el?.firstElementChild as HTMLElement | null;
 		if (!el || !card) return;
+		// At the right end scrollLeft stops short of the last card's offset, so pin the last dot there.
+		if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) {
+			setActive(questions.length - 1);
+			return;
+		}
 		setActive(Math.min(questions.length - 1, Math.round(el.scrollLeft / (card.offsetWidth + 12))));
 	};
 	return (
