@@ -248,6 +248,31 @@ export function judgeLabel(judge: string): string {
 	return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+// What each judge checks, in plain words, from its golden-validation prompt in Langfuse.
+// A judge added there later shows no description until it gets one here.
+const JUDGE_DESCRIPTIONS: Record<string, string> = {
+	brevity:
+		"Is the reply the right length for the question? A short ask, like a ticket number or a yes or no, should get a short answer, and the reply should not repeat what was already said.",
+	completeness:
+		"Does the reply answer every part of the farmer's latest question, or say clearly why it can't? Asking again for something the farmer already said counts against it.",
+	context_retention:
+		"Does the reply remember what the farmer said earlier in the chat? It should not ask for it again, contradict it, or treat a follow-up as a new conversation.",
+	fluency:
+		"Does the Gujarati reply sound natural, like a person talking to a farmer, and not like a word-for-word translation from English? Gujarati chats only.",
+	language_purity:
+		"Does a reply for a Gujarati farmer stay in Gujarati? Short forms like AI and PD are fine; English or Hindi words or sentences where Gujarati would do count against it. Gujarati chats only.",
+	persona_adherence:
+		"Does the reply speak as Sarlaben, the helper at the dairy society? She should not claim to be a vet or an AI, to have approved a loan, or talk about her documents or system. Gujarati farmer chats only.",
+	query_resolution:
+		"Looking at the whole chat, did the farmer get what they asked for by the end? Only asking questions back does not count as solving it.",
+	user_sentiment:
+		"How did the farmer feel in the chat, going by their own words: frustrated, neutral or happy? It does not check whether the answers were right."
+};
+
+export function judgeDescription(judge: string): string | undefined {
+	return JUDGE_DESCRIPTIONS[judge];
+}
+
 // "" means no filter on that column.
 export type RunFilters = {
 	// Searches the case's description and its short id.

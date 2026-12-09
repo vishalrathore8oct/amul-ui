@@ -5,6 +5,7 @@ import { activeTurns } from "@/lib/test-cases/draft";
 import {
 	fetchJudges,
 	judgeConversation,
+	judgeDescription,
 	judgeLabel,
 	type JudgeOption,
 	type TestVerdict
@@ -106,6 +107,9 @@ export function DraftJudge({ draft }: { draft: TestCaseDraft }) {
 					</span>
 				)}
 			</div>
+			{judge && judgeDescription(judge) && (
+				<p className="text-sm text-gray-600">{judgeDescription(judge)}</p>
+			)}
 			{result.status === "done" && (
 				<p className="flex gap-2 text-sm text-gray-800">
 					<ScoreChip score={result.verdict.score} title={result.verdict.reason} />
