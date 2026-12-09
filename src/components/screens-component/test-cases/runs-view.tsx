@@ -25,6 +25,7 @@ import {
 	fetchRunCase,
 	fetchRuns,
 	filterRunRows,
+	judgeDescription,
 	judgeLabel,
 	testJudgeOnCases,
 	testSummary,
@@ -534,6 +535,9 @@ export function RunsView({ options }: { options: TestCaseOptions }) {
 										.join(" · ")
 								: "Re-scores the cases shown with the judge's latest prompt, next to the saved score. Nothing is saved."}
 						</p>
+						{testJudge && judgeDescription(testJudge) && (
+							<p className="basis-full text-xs text-gray-600">{judgeDescription(testJudge)}</p>
+						)}
 					</div>
 				)}
 			</section>
