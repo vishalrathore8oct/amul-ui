@@ -17,6 +17,8 @@
 		"new:screen": "bun scripts/scaffold-screen.ts"
 	},
 	"dependencies": {
+		"@ag-ui/client": "1.0.4",
+		"@ag-ui/core": "1.0.4",
 		"@fingerprintjs/fingerprintjs": "^5.0.1",
 		"@hookform/resolvers": "^5.2.2",
 		"@radix-ui/react-avatar": "^1.1.11",
@@ -58,6 +60,7 @@
 		"react-hook-form": "^7.71.1",
 		"react-markdown": "^10.1.0",
 		"react-phone-number-input": "^3.4.14",
+		"recharts": "3.10.1",
 		"rehype-katex": "^7.0.1",
 		"remark-gfm": "^4.0.1",
 		"remark-math": "^6.0.0",
